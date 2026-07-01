@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class - 2</title>
+<link rel="shortcut icon" href="rose.jpg" type="image/x-icon">
+<!-- <link rel="stylesheet" href="style.css"> -->
+<style>
+.collapsible {
+  background-color: darkblue;
+  color: white;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+  margin: 1px;
+  border: 1px solid gold;
+}
+
+.active, .collapsible:hover {
+  background-color: brown;
+}
+
+.content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+  text-align: justify;
+}
+
+@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            caption {
+                font-size: 24px; /* Adjusted for smaller screens */
+            }
+
+            th, td {
+                padding: 15px; /* Adjusted for smaller screens */
+                font-size: 18px; /* Adjusted for smaller screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            caption {
+                font-size: 20px; /* Adjusted for smaller screens */
+            }
+
+            th, td {
+                padding: 12px; /* Adjusted for smaller screens */
+                font-size: 16px; /* Adjusted for smaller screens */
+            }
+        }
+
+        .modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4); /* Black with opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; /* Responsive margin */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Default width for modal */
+    max-width: 600px; /* Maximum width for larger screens */
+    box-sizing: border-box; /* Ensure padding is included in width */
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.highlight {
+    cursor: pointer;
+    /* border: 1px solid red; */
+    /* padding: 3px; */
+    color: red;
+    font-weight: 700;
+    
+}
+
+/* Responsive media queries */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%; /* Make modal wider for smaller screens */
+        margin: 20% auto; /* Adjust margin on smaller screens */
+    }
+
+    iframe {
+        width: 100%; /* Make YouTube iframe responsive */
+        height: auto;
+    }
+
+    video {
+        width: 100%; /* Make video responsive */
+        height: auto;
+    }
+
+    img {
+        width: 100%; /* Make images responsive */
+        height: auto;
+    }
+}
+</style>
+</head>
+<body>
+    <li><span class="highlight" data-type="video" data-src="media/myvid.mp4">MyVid</span></li>
+    <li><span class="highlight" data-type="text" data-content="This is a sample">Text</span></li>
+    <li><span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/P-VtHZ7Iufg">YouTube</span></li>
+    <p>রাজধানীর ফরচুন শপিং মলের শম্পা জুয়েলার্স থেকে ৫০০ স্বর্ণালংকার চুরির চাঞ্চল্যকর ঘটনায় রহস্য উদঘাটন করেছে ঢাকা মহানগর গোয়েন্দা পুলিশ (ডিবি)। দুর্ধর্ষ এই চুরির ঘটনায় জড়িত <span class="highlight" data-type="text" data-content="কেন এমন টা বলা হল ?">সন্দেহে</span>   চার জনকে গ্রেফতার করা হয়েছে এবং তাদের কাছ থেকে বিপুল পরিমাণ চোরাই স্বর্ণালংকার উদ্ধার করা হয়েছে বলে জানিয়েছে ডিবি।</p>
+    <p>ডিবির তিনটি টিম টানা ৭২ ঘণ্টা দেশের বিভিন্ন স্থানে অভিযান চালায়। প্রথমে চট্টগ্রাম থেকে শাহিন মাতব্বরকে গ্রেফতার ও ফরিদপুর <span class="highlight" data-type="audio" data-src="media/dropin.mp3">Audio</span> থেকে স্বর্ণ উদ্ধার করা হয়। পরে বরিশাল থেকে আরও দুই জনকে গ্রেফতার করা হয়েছে। ঢাকা থেকে ডিবি গ্রেফতার করে এই চক্রের <span class="highlight" data-type="text" data-content="“সমন্বয়কারী” এর ইংরেজি হলো Coordinator 🟢
+
+🔤 ইংরেজি অর্থ:
+
+Coordinator মানে এমন একজন ব্যক্তি যিনি কোনো কাজ, অনুষ্ঠান, বা প্রকল্পে বিভিন্ন মানুষ, বিভাগ বা কাজের মধ্যে সমন্বয় বা যোগাযোগ রক্ষা করেন — যাতে সবকিছু সঠিকভাবে ও সময়মতো সম্পন্ন হয়।
+
+🗣️ বাংলা অর্থ:
+
+যিনি বিভিন্ন কাজ বা ব্যক্তির মধ্যে সমন্বয় ঘটান, তিনি সমন্বয়কারী।
+
+📘 উদাহরণসহ ব্যাখ্যা:
+
+1. বাংলা: কলেজের বার্ষিক অনুষ্ঠানের সমন্বয়কারী ছিলেন রকিব হাসান স্যার।
+English: Rokib Hasan Sir was the coordinator of the college’s annual program.
+
+
+2. বাংলা: প্রজেক্টের কাজ ঠিকভাবে এগোচ্ছে কিনা তা দেখার দায়িত্ব সমন্বয়কারীর।
+English: The coordinator is responsible for ensuring that the project is progressing properly.
+
+
+3. বাংলা: প্রতিটি টিমে একজন করে সমন্বয়কারী থাকা দরকার যাতে যোগাযোগে সমস্যা না হয়।
+English: Each team should have a coordinator to avoid communication gaps."> সমন্বয়কারী</span> নুরুল ইসলামকে, যে মোটরসাইকেল ব্যবহার করে মার্কেটের রেকি করতো।</p>
+<p>উদ্ধার ১৯০ ভরি, বাকি স্বর্ণের কোথায় আছে প্রশ্নে তিনি বলেন, চুরি যাওয়া স্বর্ণের মালিক দাবি করেছেন, তার দোকানে মোট ৫০০ ভরি স্বর্ণ ছিল। তবে উদ্ধার হয়েছে ১৯০ ভরি। বাকি  <span class="highlight" data-type="image" data-src="media/gold.webp">স্বর্ণ</span> কোথায় আছে, তা জানতে ডিবি তদন্ত অব্যাহত রেখেছে। একজন আসামি এখনও পলাতক। তাকে গ্রেফতার করতে পারলে বাকি স্বর্ণের অবস্থান জানা যাবে।</p>
+<p>উদ্ধার ১৯০ ভরি, বাকি স্বর্ণের কোথায় আছে প্রশ্নে তিনি বলেন, চুরি যাওয়া স্বর্ণের মালিক দাবি করেছেন, তার দোকানে মোট ৫০০ ভরি স্বর্ণ ছিল। তবে উদ্ধার হয়েছে ১৯০ ভরি। বাকি <span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/kVyEcuVeQbU?si=U8PHd2NzNbjT_L_7">স্বর্ণ</span> 
+ কোথায় আছে, তা জানতে ডিবি তদন্ত অব্যাহত রেখেছে। একজন আসামি এখনও পলাতক। তাকে গ্রেফতার করতে পারলে বাকি স্বর্ণের অবস্থান জানা যাবে।</p>
+ <p>উদ্ধার ১৯০ ভরি, বাকি স্বর্ণের কোথায় আছে প্রশ্নে তিনি বলেন, চুরি যাওয়া স্বর্ণের মালিক দাবি করেছেন, তার দোকানে মোট ৫০০ ভরি স্বর্ণ ছিল। তবে উদ্ধার হয়েছে ১৯০ ভরি। বাকি স্বর্ণ কোথায় আছে, তা জানতে ডিবি তদন্ত অব্যাহত রেখেছে। একজন আসামি এখনও পলাতক। তাকে গ্রেফতার করতে পারলে বাকি  <span class="highlight" data-type="video" data-src="media/myvid.mp4">স্বর্ণের</span>  অবস্থান জানা যাবে।</p>
+<p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quaerat sunt quod, vel inventore atque voluptatem reprehenderit! Ex, eos, quisquam reiciendis inventore labore dol <span class="highlight" data-type="image" data-src="media/tostart.jpg">Image</span> oremque tenetur totam optio ipsa rerum molestiae. Suscipit!</p>
+<button type="button" class="collapsible">Hello</button>
+<div class="content">
+ Lorem ipsum dolor <span class="highlight" data-type="image" data-src="media/rose.jpg">Image</span> sit amet consectetur adipisicing elit. Tenetur rerum doloribus perferendis, quos alias impedit natus animi. Commodi ipsam nam, animi voluptatem exercitationem accusamus maxime ex perspiciatis quos veniam? Nobis.
+</div>
+<button type="button" class="collapsible">Play</button>
+<div class="content">
+ Lorem ipsum dolor <span class="highlight" data-type="image" data-src="media/robot.jpg">Image</span> sit amet consectetur adipisicing elit. Tenetur rerum doloribus perferendis, quos alias impedit natus animi. Commodi ipsam nam, animi voluptatem exercitationem accusamus maxime ex perspiciatis quos veniam? Nobis.
+</div>
+ <!-- Do not touch 👇 -->
+    <!-- <span class="highlight" data-type="text" data-content="This is some sample text!">Text</span>  -->
+    <!-- <span class="highlight" data-type="image" data-src="https://via.placeholder.com/400">Image</span> -->
+    <!-- <span class="highlight" data-type="audio" data-src="https://www.w3schools.com/html/horse.mp3">Audio</span> -->
+    <!-- <span class="highlight" data-type="video" data-src="myvid.mp4">MyVid</span> -->
+    <!-- <span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/tgbNymZ7vqY">YouTube</span> -->
+    <!-- <span class="highlight" data-type="link" data-href="https://www.cricbuzz.com/">Link Me</span> -->
+
+    <!-- Generic Modal Structure -->
+    <div id="genericModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+
+
+
+<!-- For Collapsible -->
+<script>
+var coll = document.getElementsByClassName("collapsible");
+var i;
+
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+      content.style.display = "none";
+    } else {
+      content.style.display = "block";
+    }
+  });
+}
+</script>
+<!-- For Teaching Update -->
+ <script>
+     // Function to create modal content dynamically based on type
+ function openModal(modalType, modalData) {
+    var modal = document.getElementById('genericModal');
+    var modalBody = document.getElementById('modalBody');
+
+    modal.style.display = "block"; // Show modal
+
+    // Clear previous content
+    modalBody.innerHTML = '';
+
+    // Create content based on type
+    if (modalType === 'image') {
+        var img = document.createElement('img');
+        img.src = modalData;
+        img.style.maxWidth = '100%';
+        modalBody.appendChild(img);
+    } else if (modalType === 'text') {
+        var p = document.createElement('p');
+        p.textContent = modalData;
+        modalBody.appendChild(p);
+    } else if (modalType === 'video') {
+        var video = document.createElement('video');
+        video.src = modalData;
+        video.controls = true;
+        video.style.maxWidth = '100%';
+        modalBody.appendChild(video);
+    } else if (modalType === 'youtube') {
+        var iframe = document.createElement('iframe');
+        iframe.src = modalData;
+        iframe.width = "560";
+        iframe.height = "315";
+        iframe.allowFullscreen = true;
+        modalBody.appendChild(iframe);
+    } else if (modalType === 'link') {
+        var a = document.createElement('a');
+        a.href = modalData;
+        a.textContent = "Click here";
+        a.target = "_blank";
+        modalBody.appendChild(a);
+    } else if (modalType === 'audio') {
+        var audio = document.createElement('audio');
+        audio.src = modalData;
+        audio.controls = true;
+        modalBody.appendChild(audio);
+    }
+}
+
+// Get all the elements with class="highlight"
+var highlights = document.querySelectorAll('.highlight');
+
+highlights.forEach(function(item) {
+    item.addEventListener('click', function() {
+        var modalType = this.getAttribute('data-type');
+        var modalData = modalType === 'text' ? this.getAttribute('data-content') : this.getAttribute('data-src') || this.getAttribute('data-href');
+        openModal(modalType, modalData);
+    });
+});
+
+// Close modal functionality
+var modal = document.getElementById('genericModal');
+var span = document.getElementsByClassName("close")[0];
+
+span.onclick = function() {
+    modal.style.display = "none";
+}
+
+// Close modal when clicking outside of it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+ </script>
+
+
+ <!-- 😊😊😊 Right-Click 😊😊😊 -->
+  <!-- <script>
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+</script>
+
+
+<script>
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'a' || e.key === 'f12')) {
+            e.preventDefault();
+        }
+    });
+</script> -->
+
+</body>
+</html>

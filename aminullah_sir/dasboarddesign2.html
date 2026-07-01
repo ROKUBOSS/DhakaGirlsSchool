@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শিক্ষক ড্যাশবোর্ড - ই-শিক্ষা</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --sidebar-width: 250px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Kalpurush', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f3f4f6;
+            color: #374151;
+            overflow-x: hidden;
+        }
+        
+        /* ড্যাশবোর্ড লেআউট */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* সাইডবার স্টাইল */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--dark-color) 0%, #111827 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+        
+        .logo h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .logo-text {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .nav-menu {
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border-left-color: var(--secondary-color);
+        }
+        
+        .nav-item.active {
+            background: rgba(79, 70, 229, 0.1);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+        
+        .nav-item i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-badge {
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: auto;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .user-info h6 {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .user-info small {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        /* প্রধান কন্টেন্ট */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: margin-left 0.3s ease;
+        }
+        
+        /* টপ বার */
+        .top-bar {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .page-title h4 {
+            margin: 0;
+            color: var(--dark-color);
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 8px 15px 8px 40px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+        
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #6b7280;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* স্ট্যাট কার্ড */
+        .stats-row {
+            padding: 20px 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .bg-primary-light {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .bg-success-light {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary-color);
+        }
+        
+        .bg-warning-light {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .bg-info-light {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+        
+        /* কুইক অ্যাকশনস */
+        .quick-actions {
+            padding: 0 30px 20px;
+        }
+        
+        .quick-action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .quick-action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .action-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+        }
+        
+        .quick-action-card h6 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .quick-action-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        /* লেকচার লিস্ট */
+        .lecture-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .lecture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .lecture-thumbnail {
+            height: 160px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        
+        .lecture-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .lecture-content {
+            padding: 20px;
+        }
+        
+        .lecture-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .lecture-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .lecture-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.875rem;
+        }
+        
+        /* অ্যাক্টিভিটি টাইমলাইন */
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .activity-content h6 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .activity-content p {
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+        
+        /* রেসপনসিভ ডিজাইন */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .search-box {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ড্যাশবোর্ড কন্টেইনার -->
+    <div class="dashboard-container">
+        <!-- সাইডবার -->
+        <aside class="sidebar">
+            <!-- লোগো সেকশন -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>ই-শিক্ষা</h2>
+                </div>
+                <div class="logo-text">শিক্ষক প্যানেল</div>
+            </div>
+
+            <!-- নেভিগেশন মেনু -->
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    ড্যাশবোর্ড
+                </a>
+                <a href="lecture-editor.html" class="nav-item">
+                    <i class="fas fa-plus-circle"></i>
+                    নতুন লেকচার
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    আমার লেকচার
+                    <span class="nav-badge">12</span>
+                </a>
+                <a href="mcq-builder.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    MCQ তৈরি
+                    <span class="nav-badge">5</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    শিক্ষার্থীরা
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    বিশ্লেষণ
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    সেটিংস
+                </a>
+            </nav>
+
+            <!-- সাইডবার ফুটার -->
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        আ
+                    </div>
+                    <div class="user-info">
+                        <h6>আসিফ উদ্দিন</h6>
+                        <small>গণিত শিক্ষক</small>
+                    </div>
+                    <a href="#" class="ms-auto text-danger">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- প্রধান কন্টেন্ট -->
+        <main class="main-content">
+            <!-- টপ বার -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h4><i class="fas fa-home me-2"></i> ড্যাশবোর্ড</h4>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="খুঁজুন...">
+                </div>
+                
+                <div class="top-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-plus me-1"></i> নতুন
+                    </button>
+                </div>
+            </header>
+
+            <!-- কন্টেন্ট এরিয়া -->
+            <div class="content-area">
+                <!-- স্ট্যাটিসটিকস -->
+                <div class="stats-row">
+                    <div class="row g-4">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary-light">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <h3>47</h3>
+                                <p>লেকচার তৈরি</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success-light">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>128</h3>
+                                <p>মোট শিক্ষার্থী</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning-light">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>85%</h3>
+                                <p>গড় সম্পূর্ণতা</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info-light">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h3>23</h3>
+                                <p>নতুন প্রশ্ন</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- কুইক অ্যাকশনস -->
+                <div class="quick-actions">
+                    <div class="row g-4">
+                        <div class="col-xl-3 col-md-6">
+                            <a href="lecture-editor.html" class="quick-action-card">
+                                <div class="action-icon" style="background: rgba(79, 70, 229, 0.1); color: #4f46e5;">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <h6>নতুন লেকচার</h6>
+                                <p>এখান থেকে তৈরি করুন</p>
+                            </a>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <a href="mcq-builder.html" class="quick-action-card">
+                                <div class="action-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                    <i class="fas fa-question"></i>
+                                </div>
+                                <h6>MCQ তৈরি</h6>
+                                <p>প্রশ্ন ব্যাংক তৈরি</p>
+                            </a>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <a href="#" class="quick-action-card">
+                                <div class="action-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <h6>লাইভ ক্লাস</h6>
+                                <p>এখনই শুরু করুন</p>
+                            </a>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <a href="analytics.html" class="quick-action-card">
+                                <div class="action-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h6>রিপোর্ট</h6>
+                                <p>শিক্ষার্থী প্রোগ্রেস</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- সাম্প্রতিক লেকচার -->
+                <div class="row g-4 px-3">
+                    <div class="col-xl-8">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">সাম্প্রতিক লেকচার</h5>
+                                <a href="#" class="btn btn-sm btn-outline-primary">সব দেখুন</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="lecture-card">
+                                            <div class="lecture-thumbnail">
+                                                <div class="lecture-category">৯ম শ্রেণি</div>
+                                            </div>
+                                            <div class="lecture-content">
+                                                <h5 class="lecture-title">বীজগণিতের মৌলিক ধারণা</h5>
+                                                <div class="lecture-meta">
+                                                    <span><i class="far fa-clock me-1"></i> ২ দিন আগে</span>
+                                                    <span><i class="fas fa-users me-1"></i> ৩২ শিক্ষার্থী</span>
+                                                </div>
+                                                <div class="lecture-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-edit me-1"></i> এডিট
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-success">
+                                                        <i class="fas fa-eye me-1"></i> দেখুন
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="lecture-card">
+                                            <div class="lecture-thumbnail">
+                                                <div class="lecture-category">১০ম শ্রেণি</div>
+                                            </div>
+                                            <div class="lecture-content">
+                                                <h5 class="lecture-title">জীববিজ্ঞান - মানবদেহ</h5>
+                                                <div class="lecture-meta">
+                                                    <span><i class="far fa-clock me-1"></i> ৫ দিন আগে</span>
+                                                    <span><i class="fas fa-users me-1"></i> ৪৫ শিক্ষার্থী</span>
+                                                </div>
+                                                <div class="lecture-actions">
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-edit me-1"></i> এডিট
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-success">
+                                                        <i class="fas fa-eye me-1"></i> দেখুন
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- অ্যাক্টিভিটি টাইমলাইন -->
+                    <div class="col-xl-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">সাম্প্রতিক অ্যাক্টিভিটি</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-timeline">
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h6>নতুন MCQ যোগ করেছেন</h6>
+                                            <p>রকিব হাসান - ১০ মিনিট আগে</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: rgba(79, 70, 229, 0.1); color: #4f46e5;">
+                                            <i class="fas fa-upload"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h6>লেকচার আপলোড করেছেন</h6>
+                                            <p>আসিফ উদ্দিন - ১ ঘণ্টা আগে</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h6>নতুন শিক্ষার্থী যুক্ত হয়েছে</h6>
+                                            <p>সাকিব আল হাসান - ২ ঘণ্টা আগে</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                                            <i class="fas fa-comment"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h6>নতুন কমেন্ট</h6>
+                                            <p>তাসনুভা - ৩ ঘণ্টা আগে</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Sidebar Toggle for Mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            // ট্যাব পরিবর্তন
+            const tabs = document.querySelectorAll('.nav-item');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // নোটিফিকেশন বাটন
+            const notificationBtn = document.querySelector('.notification-btn');
+            notificationBtn.addEventListener('click', function() {
+                alert('You have 3 new notifications!');
+            });
+            
+            // কার্ড হোভার এফেক্ট
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

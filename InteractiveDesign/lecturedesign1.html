@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাধারণ জ্ঞান শিক্ষক - বাংলাদেশ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #2c5f2d;
+        --primary-light: #4caf50;
+        --secondary: #ff9800;
+        --secondary-light: #ffb74d;
+        --danger: #e53935;
+        --success: #43a047;
+        --info: #2196f3;
+        --light: #f5f5f5;
+        --dark: #333;
+        --white: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --border-radius: 8px;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Noto Sans Bengali', Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    /* Header */
+    .header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: var(--white);
+        padding: 25px;
+        border-radius: var(--border-radius);
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .header:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        position: relative;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+    
+    .header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        position: relative;
+    }
+    
+    /* Navigation */
+    .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+    }
+    
+    .tab-btn {
+        flex: 1;
+        min-width: 150px;
+        padding: 15px;
+        border: none;
+        background: var(--white);
+        color: var(--dark);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        text-align: center;
+        border-bottom: 3px solid transparent;
+    }
+    
+    .tab-btn:hover {
+        background: var(--light);
+    }
+    
+    .tab-btn.active {
+        background: var(--primary);
+        color: var(--white);
+        border-bottom: 3px solid var(--secondary);
+    }
+    
+    /* Tab Content */
+    .tab-content {
+        display: none;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        animation: fadeIn 0.5s ease;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Headings */
+    .headings-demo {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .heading-item {
+        padding: 15px;
+        border-radius: var(--border-radius);
+        text-align: center;
+        transition: var(--transition);
+        background: var(--light);
+    }
+    
+    .heading-item:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+    }
+    
+    .heading-item h1, .heading-item h2, .heading-item h3, 
+    .heading-item h4, .heading-item h5, .heading-item h6 {
+        margin: 0;
+        color: var(--primary);
+    }
+    
+    /* Buttons */
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    
+    .btn:active {
+        transform: translateY(0);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        color: var(--white);
+    }
+    
+    .btn-success {
+        background: linear-gradient(to right, var(--success), #66bb6a);
+        color: var(--white);
+    }
+    
+    .btn-info {
+        background: linear-gradient(to right, var(--info), #42a5f5);
+        color: var(--white);
+    }
+    
+    .btn-danger {
+        background: linear-gradient(to right, var(--danger), #ef5350);
+        color: var(--white);
+    }
+    
+    /* MCQ Section */
+    .mcq-container {
+        margin-bottom: 30px;
+    }
+    
+    .mcq-card {
+        background: var(--light);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 5px solid var(--primary);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .mcq-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .mcq-card.correct {
+        border-left-color: var(--success);
+        background: rgba(67, 160, 71, 0.1);
+    }
+    
+    .mcq-card.incorrect {
+        border-left-color: var(--danger);
+        background: rgba(229, 57, 53, 0.1);
+    }
+    
+    .mcq-question {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--primary);
+    }
+    
+    .mcq-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .option {
+        padding: 12px 15px;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        border: 2px solid #ddd;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .option:hover {
+        border-color: var(--info);
+        background: #e3f2fd;
+    }
+    
+    .option.selected {
+        border-color: var(--primary);
+        background: #e8f5e9;
+    }
+    
+    .option.correct-answer {
+        border-color: var(--success);
+        background: #c8e6c9;
+    }
+    
+    .option input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+    }
+    
+    .mcq-result {
+        display: none;
+        padding: 10px;
+        border-radius: var(--border-radius);
+        margin-top: 10px;
+        font-size: 0.95rem;
+    }
+    
+    .mcq-result.show {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .mcq-result.correct {
+        background: rgba(67, 160, 71, 0.2);
+        color: var(--success);
+        border-left: 4px solid var(--success);
+    }
+    
+    .mcq-result.incorrect {
+        background: rgba(229, 57, 53, 0.2);
+        color: var(--danger);
+        border-left: 4px solid var(--danger);
+    }
+    
+    /* Progress & Score */
+    .score-container {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .score-display {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .progress-bar {
+        flex-grow: 1;
+        height: 20px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        max-width: 400px;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 10px;
+        width: 0%;
+        transition: width 1s ease;
+    }
+    
+    /* Lists */
+    .lists-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+    
+    .list-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+    }
+    
+    .list-card h3 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--secondary);
+    }
+    
+    .list-card ul, .list-card ol {
+        padding-left: 25px;
+    }
+    
+    .list-card li {
+        margin-bottom: 8px;
+        padding: 5px 0;
+        border-bottom: 1px dashed #eee;
+    }
+    
+    .list-card li:last-child {
+        border-bottom: none;
+    }
+    
+    /* Collapsible */
+    .collapsible-container {
+        margin-bottom: 30px;
+    }
+    
+    .collapsible {
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        color: var(--white);
+        padding: 18px;
+        width: 100%;
+        border: none;
+        text-align: left;
+        border-radius: var(--border-radius);
+        margin-bottom: 10px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .collapsible:hover {
+        background: linear-gradient(to right, var(--primary), #3d8b40);
+    }
+    
+    .collapsible.active {
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .collapsible i {
+        transition: transform 0.3s ease;
+    }
+    
+    .collapsible.active i {
+        transform: rotate(180deg);
+    }
+    
+    .collapsible-content {
+        padding: 0 20px;
+        background: var(--white);
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        box-shadow: var(--shadow);
+    }
+    
+    .collapsible-content.active {
+        padding: 20px;
+        max-height: 500px;
+    }
+    
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .modal.active {
+        display: flex;
+    }
+    
+    .modal-content {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        width: 90%;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: modalSlideIn 0.4s ease;
+    }
+    
+    @keyframes modalSlideIn {
+        from { opacity: 0; transform: translateY(-50px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .modal-header {
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        color: var(--white);
+        padding: 20px;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .modal-header h3 {
+        margin: 0;
+    }
+    
+    .modal-close {
+        background: none;
+        border: none;
+        color: var(--white);
+        font-size: 1.8rem;
+        cursor: pointer;
+        line-height: 1;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .modal-body {
+        padding: 25px;
+    }
+    
+    .modal-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+    }
+    
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 20px;
+        color: var(--dark);
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-top: 30px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .tab-btn {
+            min-width: 120px;
+            padding: 12px;
+            font-size: 1rem;
+        }
+        
+        .button-group {
+            justify-content: center;
+        }
+        
+        .score-container {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+        }
+        
+        .headings-demo {
+            grid-template-columns: 1fr;
+        }
+        
+        .lists-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-book-open"></i> সাধারণ জ্ঞান শিক্ষক</h1>
+            <p>বাংলাদেশ ও আন্তর্জাতিক বিষয়ে সাধারণ জ্ঞান অর্জন করুন ইন্টারেক্টিভভাবে</p>
+        </header>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab1">
+                <i class="fas fa-home"></i> হোম
+            </button>
+            <button class="tab-btn" data-tab="tab2">
+                <i class="fas fa-question-circle"></i> MCQ টেস্ট
+            </button>
+            <button class="tab-btn" data-tab="tab3">
+                <i class="fas fa-list"></i> তথ্য ও তালিকা
+            </button>
+            <button class="tab-btn" data-tab="tab4">
+                <i class="fas fa-lightbulb"></i> সৃজনশীল প্রশ্ন
+            </button>
+        </div>
+        
+        <!-- Tab 1: Home -->
+        <div class="tab-content active" id="tab1">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">
+                <i class="fas fa-graduation-cap"></i> সাধারণ জ্ঞান শিক্ষায় স্বাগতম
+            </h2>
+            
+            <p style="margin-bottom: 25px; font-size: 1.1rem;">
+                এই ইন্টারেক্টিভ প্ল্যাটফর্মে আপনি বাংলাদেশ ও আন্তর্জাতিক বিষয়ে সাধারণ জ্ঞান অর্জন করতে পারবেন। MCQ প্রশ্নের মাধ্যমে নিজের জ্ঞান যাচাই করুন, গুরুত্বপূর্ণ তথ্য জানুন এবং সৃজনশীল প্রশ্নের মাধ্যমে গভীরভাবে বুঝুন।
+            </p>
+            
+            <div class="headings-demo">
+                <div class="heading-item">
+                    <h1>বাংলাদেশ</h1>
+                    <p>দক্ষিণ এশিয়ার একটি দেশ</p>
+                </div>
+                <div class="heading-item">
+                    <h2>ঢাকা</h2>
+                    <p>বাংলাদেশের রাজধানী</p>
+                </div>
+                <div class="heading-item">
+                    <h3>পদ্মা সেতু</h3>
+                    <p>বাংলাদেশের গর্ব</p>
+                </div>
+                <div class="heading-item">
+                    <h4>সুন্দরবন</h4>
+                    <p>বিশ্বের বৃহত্তম ম্যানগ্রোভ বন</p>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="openModal('bd-history')">
+                    <i class="fas fa-history"></i> বাংলাদেশের ইতিহাস
+                </button>
+                <button class="btn btn-success" onclick="openModal('geography')">
+                    <i class="fas fa-globe-asia"></i> ভূগোল ও প্রাকৃতিক সম্পদ
+                </button>
+                <button class="btn btn-info" onclick="openModal('economy')">
+                    <i class="fas fa-chart-line"></i> অর্থনীতি ও উন্নয়ন
+                </button>
+                <button class="btn btn-danger" onclick="openModal('culture')">
+                    <i class="fas fa-theater-masks"></i> সংস্কৃতি ও ঐতিহ্য
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tab 2: MCQ Test -->
+        <div class="tab-content" id="tab2">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">
+                <i class="fas fa-question-circle"></i> সাধারণ জ্ঞান MCQ পরীক্ষা
+            </h2>
+            
+            <p style="margin-bottom: 25px;">
+                নিচের MCQ প্রশ্নগুলোর উত্তর দিন এবং আপনার স্কোর দেখুন। প্রতিটি প্রশ্নের জন্য সঠিক উত্তর নির্বাচন করলে সবুজ এবং ভুল করলে লাল রং দেখাবে।
+            </p>
+            
+            <div class="mcq-container">
+                <!-- MCQ 1 -->
+                <div class="mcq-card" id="mcq1">
+                    <div class="mcq-question">
+                        ১. বাংলাদেশের স্বাধীনতা দিবস কোনটি?
+                    </div>
+                    <div class="mcq-options">
+                        <div class="option" onclick="selectOption(this, 'mcq1')">
+                            <input type="radio" name="q1" id="q1a">
+                            <label for="q1a">২৬ মার্চ</label>
+                        </div>
+                        <div class="option correct-answer" onclick="selectOption(this, 'mcq1')">
+                            <input type="radio" name="q1" id="q1b">
+                            <label for="q1b">১৬ ডিসেম্বর</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq1')">
+                            <input type="radio" name="q1" id="q1c">
+                            <label for="q1c">২১ ফেব্রুয়ারি</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq1')">
+                            <input type="radio" name="q1" id="q1d">
+                            <label for="q1d">১ মে</label>
+                        </div>
+                    </div>
+                    <div class="mcq-result" id="result1">
+                        <strong>ব্যাখ্যা:</strong> বাংলাদেশের স্বাধীনতা দিবস ২৬ মার্চ। ১৯৭১ সালের এই দিনে বাংলাদেশ স্বাধীনতা ঘোষণা করে। ১৬ ডিসেম্বর বিজয় দিবস।
+                    </div>
+                </div>
+                
+                <!-- MCQ 2 -->
+                <div class="mcq-card" id="mcq2">
+                    <div class="mcq-question">
+                        ২. বাংলাদেশের জাতীয় পাখির নাম কি?
+                    </div>
+                    <div class="mcq-options">
+                        <div class="option" onclick="selectOption(this, 'mcq2')">
+                            <input type="radio" name="q2" id="q2a">
+                            <label for="q2a">কাক</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq2')">
+                            <input type="radio" name="q2" id="q2b">
+                            <label for="q2b">ময়ূর</label>
+                        </div>
+                        <div class="option correct-answer" onclick="selectOption(this, 'mcq2')">
+                            <input type="radio" name="q2" id="q2c">
+                            <label for="q2c">দোয়েল</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq2')">
+                            <input type="radio" name="q2" id="q2d">
+                            <label for="q2d">শালিক</label>
+                        </div>
+                    </div>
+                    <div class="mcq-result" id="result2">
+                        <strong>ব্যাখ্যা:</strong> বাংলাদেশের জাতীয় পাখি দোয়েল। এটি একটি ছোট আকৃতির পাখি যা শহর ও গ্রামাঞ্চলে দেখা যায়। দোয়েল পাখি ১৯৭১ সালে বাংলাদেশের জাতীয় পাখি হিসেবে স্বীকৃতি পায়।
+                    </div>
+                </div>
+                
+                <!-- MCQ 3 -->
+                <div class="mcq-card" id="mcq3">
+                    <div class="mcq-question">
+                        ৩. বাংলাদেশের দীর্ঘতম নদী কোনটি?
+                    </div>
+                    <div class="mcq-options">
+                        <div class="option correct-answer" onclick="selectOption(this, 'mcq3')">
+                            <input type="radio" name="q3" id="q3a">
+                            <label for="q3a">পদ্মা</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq3')">
+                            <input type="radio" name="q3" id="q3b">
+                            <label for="q3b">যমুনা</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq3')">
+                            <input type="radio" name="q3" id="q3c">
+                            <label for="q3c">মেঘনা</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq3')">
+                            <input type="radio" name="q3" id="q3d">
+                            <label for="q3d">ব্রহ্মপুত্র</label>
+                        </div>
+                    </div>
+                    <div class="mcq-result" id="result3">
+                        <strong>ব্যাখ্যা:</strong> বাংলাদেশের দীর্ঘতম নদী পদ্মা। এর দৈর্ঘ্য বাংলাদেশ অংশে ১২০ কিলোমিটার। তবে গঙ্গা নদী ভারতে পদ্মা নামে পরিচিত এবং বাংলাদেশে প্রবেশের পর পদ্মা নাম ধারণ করে।
+                    </div>
+                </div>
+                
+                <!-- MCQ 4 -->
+                <div class="mcq-card" id="mcq4">
+                    <div class="mcq-question">
+                        ৪. বাংলাদেশের জাতীয় ফুল কোনটি?
+                    </div>
+                    <div class="mcq-options">
+                        <div class="option" onclick="selectOption(this, 'mcq4')">
+                            <input type="radio" name="q4" id="q4a">
+                            <label for="q4a">গোলাপ</label>
+                        </div>
+                        <div class="option correct-answer" onclick="selectOption(this, 'mcq4')">
+                            <input type="radio" name="q4" id="q4b">
+                            <label for="q4b">শাপলা</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq4')">
+                            <input type="radio" name="q4" id="q4c">
+                            <label for="q4c">গাঁদা</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'mcq4')">
+                            <input type="radio" name="q4" id="q4d">
+                            <label for="q4d">কমল</label>
+                        </div>
+                    </div>
+                    <div class="mcq-result" id="result4">
+                        <strong>ব্যাখ্যা:</strong> বাংলাদেশের জাতীয় ফুল শাপলা। এটি একটি জলজ উদ্ভিদ যা বাংলাদেশের প্রায় সব জলাশয়ে জন্মে। সাদা শাপলা বাংলাদেশের জাতীয় ফুল হিসেবে ১৯৭১ সালে স্বীকৃতি পায়।
+                    </div>
+                </div>
+            </div>
+            
+            <div class="score-container">
+                <div class="score-display">
+                    <i class="fas fa-star"></i> আপনার স্কোর: 
+                    <span id="score">0</span>/4
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div>
+                    <button class="btn btn-primary" onclick="submitExam()">
+                        <i class="fas fa-paper-plane"></i> উত্তর জমা দিন
+                    </button>
+                    <button class="btn btn-success" onclick="resetExam()">
+                        <i class="fas fa-redo"></i> আবার চেষ্টা করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab 3: Lists -->
+        <div class="tab-content" id="tab3">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">
+                <i class="fas fa-list"></i> গুরুত্বপূর্ণ তথ্য ও তালিকা
+            </h2>
+            
+            <div class="lists-container">
+                <div class="list-card">
+                    <h3><i class="fas fa-landmark"></i> বাংলাদেশের বিভাগসমূহ</h3>
+                    <ol>
+                        <li>ঢাকা</li>
+                        <li>চট্টগ্রাম</li>
+                        <li>রাজশাহী</li>
+                        <li>খুলনা</li>
+                        <li>বরিশাল</li>
+                        <li>সিলেট</li>
+                        <li>রংপুর</li>
+                        <li>ময়মনসিংহ</li>
+                    </ol>
+                </div>
+                
+                <div class="list-card">
+                    <h3><i class="fas fa-trophy"></i> বাংলাদেশের বিশ্ব ঐতিহ্য</h3>
+                    <ul>
+                        <li>সুন্দরবন (১৯৯৭)</li>
+                        <li>বাগেরহাটের মসজিদ শহর (১৯৮৫)</li>
+                        <li>পাহাড়পুর বৌদ্ধ বিহার (১৯৮৫)</li>
+                        <li>ষাট গম্বুজ মসজিদ</li>
+                        <li>লালবাগ কেল্লা</li>
+                    </ul>
+                </div>
+                
+                <div class="list-card">
+                    <h3><i class="fas fa-water"></i> প্রধান নদ-নদী</h3>
+                    <ul>
+                        <li>পদ্মা</li>
+                        <li>মেঘনা</li>
+                        <li>যমুনা</li>
+                        <li>ব্রহ্মপুত্র</li>
+                        <li>সুরমা</li>
+                        <li>কর্ণফুলী</li>
+                        <li>তিস্তা</li>
+                    </ul>
+                </div>
+                
+                <div class="list-card">
+                    <h3><i class="fas fa-university"></i> গুরুত্বপূর্ণ প্রতিষ্ঠান</h3>
+                    <ol>
+                        <li>বাংলাদেশ ব্যাংক</li>
+                        <li>বাংলাদেশ পরমাণু শক্তি কমিশন</li>
+                        <li>বাংলাদেশ কৃষি গবেষণা ইনস্টিটিউট</li>
+                        <li>বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (বুয়েট)</li>
+                        <li>ঢাকা বিশ্ববিদ্যালয়</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab 4: Creative Questions -->
+        <div class="tab-content" id="tab4">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">
+                <i class="fas fa-lightbulb"></i> সৃজনশীল প্রশ্ন
+            </h2>
+            
+            <p style="margin-bottom: 25px;">
+                নিচের সৃজনশীল প্রশ্নগুলো পড়ুন এবং উত্তর দিন। প্রতিটি প্রশ্নের বিস্তারিত উত্তর ও ব্যাখ্যা দেখতে নিচের বোতামে ক্লিক করুন।
+            </p>
+            
+            <div class="collapsible-container">
+                <button class="collapsible">
+                    <span>বাংলাদেশের স্বাধীনতা যুদ্ধের কারণ ও ফলাফল বিশ্লেষণ কর</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="collapsible-content">
+                    <p>বাংলাদেশের স্বাধীনতা যুদ্ধ ১৯৭১ সালে সংঘটিত হয়। এর প্রধান কারণ ছিল:</p>
+                    <ul>
+                        <li>পাকিস্তানের শাসকগোষ্ঠীর দ্বারা বাঙালিদের প্রতি অর্থনৈতিক, রাজনৈতিক ও সাংস্কৃতিক বৈষম্য</li>
+                        <li>১৯৫২ সালের ভাষা আন্দোলন থেকে শুরু করে বাঙালি জাতীয়তাবাদের উত্থান</li>
+                        <li>১৯৭০ সালের সাধারণ নির্বাচনে আওয়ামী লীগের বিজয়ের পর ক্ষমতা হস্তান্তরে অনীহা</li>
+                        <li>২৫ মার্চ, ১৯৭১-এর গণহত্যা ও সামরিক আক্রমণ</li>
+                    </ul>
+                    <p>ফলাফল: ১৬ ডিসেম্বর, ১৯৭১-এ বাংলাদেশ স্বাধীনতা অর্জন করে। বিশ্বের মানচিত্রে একটি নতুন দেশের জন্ম হয়।</p>
+                    <button class="btn btn-info" onclick="openModal('independence')">
+                        <i class="fas fa-book"></i> বিস্তারিত পড়ুন
+                    </button>
+                </div>
+                
+                <button class="collapsible">
+                    <span>বাংলাদেশের অর্থনৈতিক উন্নয়নে কৃষির ভূমিকা বর্ণনা কর</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="collapsible-content">
+                    <p>বাংলাদেশের অর্থনীতিতে কৃষির ভূমিকা অত্যন্ত গুরুত্বপূর্ণ:</p>
+                    <ul>
+                        <li>মোট শ্রমশক্তির প্রায় ৪০% কৃষিতে নিয়োজিত</li>
+                        <li>জিডিপিতে কৃষির অবদান প্রায় ১৩%</li>
+                        <li>ধান, পাট, চা, গম প্রধান কৃষি পণ্য</li>
+                        <li>মৎস্য ও প্রাণিসম্পদ কৃষির গুরুত্বপূর্ণ অংশ</li>
+                    </ul>
+                    <p>বাংলাদেশের কৃষি খাত খাদ্য নিরাপত্তা নিশ্চিত করেছে এবং গ্রামীণ দারিদ্র্য হ্রাসে ভূমিকা রেখেছে। আধুনিক কৃষি প্রযুক্তি ও গবেষণার মাধ্যমে উৎপাদনশীলতা বৃদ্ধি পাচ্ছে।</p>
+                    <button class="btn btn-info" onclick="openModal('agriculture')">
+                        <i class="fas fa-book"></i> বিস্তারিত পড়ুন
+                    </button>
+                </div>
+                
+                <button class="collapsible">
+                    <span>জলবায়ু পরিবর্তনের প্রভাবে বাংলাদেশের সম্ভাব্য ক্ষতি ও সমাধান</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="collapsible-content">
+                    <p>জলবায়ু পরিবর্তনের ফলে বাংলাদেশ মারাত্মক হুমকির সম্মুখীন:</p>
+                    <ul>
+                        <li>সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধিতে উপকূলীয় এলাকা ডুবে যাওয়ার ঝুঁকি</li>
+                        <li>বন্যা, ঘূর্ণিঝড় ও খরার তীব্রতা ও ফ্রিকোয়েন্সি বৃদ্ধি</li>
+                        <li>কৃষি উৎপাদনে নেতিবাচক প্রভাব</li>
+                        <li>স্বাস্থ্যগত সমস্যা ও রোগবালাই বৃদ্ধি</li>
+                    </ul>
+                    <p>সমাধানের উপায়:</p>
+                    <ul>
+                        <li>জলবায়ু সহিষ্ণু কৃষি পদ্ধতি প্রয়োগ</li>
+                        <li>উপকূলীয় বাঁধ ও সাইক্লোন শেল্টার নির্মাণ</li>
+                        <li>নবায়নযোগ্য জ্বালানির ব্যবহার বৃদ্ধি</li>
+                        <li>আন্তর্জাতিক সহযোগিতা ও তহবিল সংগ্রহ</li>
+                    </ul>
+                    <button class="btn btn-info" onclick="openModal('climate')">
+                        <i class="fas fa-book"></i> বিস্তারিত পড়ুন
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© ২০২৩ সাধারণ জ্ঞান শিক্ষক | তৈরি করেছেন শিক্ষা প্রেমী দল</p>
+            <p>এই পেজটি তৈরি করা হয়েছে শিক্ষামূলক উদ্দেশ্যে</p>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">বিস্তারিত তথ্য</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="https://images.unsplash.com/photo-1564501049418-3c27787d01e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="বাংলাদেশ" class="modal-image">
+                <div id="modalContent">
+                    <p>এখানে বিস্তারিত তথ্য দেখানো হবে।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// Tab Navigation
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+});
+
+// Collapsible
+document.querySelectorAll('.collapsible').forEach(btn => {
+    btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const content = btn.nextElementSibling;
+        content.classList.toggle('active');
+    });
+});
+
+// MCQ Functions
+let selectedAnswers = {};
+
+function selectOption(optionElement, mcqId) {
+    const mcqCard = document.getElementById(mcqId);
+    const options = mcqCard.querySelectorAll('.option');
+    
+    // Remove selected class from all options in this MCQ
+    options.forEach(opt => {
+        opt.classList.remove('selected');
+        opt.querySelector('input').checked = false;
+    });
+    
+    // Add selected class to clicked option
+    optionElement.classList.add('selected');
+    optionElement.querySelector('input').checked = true;
+    
+    // Store answer
+    selectedAnswers[mcqId] = optionElement.querySelector('label').textContent;
+    
+    // Hide previous result if any
+    const resultDiv = mcqCard.querySelector('.mcq-result');
+    resultDiv.classList.remove('show');
+}
+
+function submitExam() {
+    let score = 0;
+    const totalQuestions = 4;
+    
+    // Define correct answers
+    const correctAnswers = {
+        'mcq1': '১৬ ডিসেম্বর',
+        'mcq2': 'দোয়েল',
+        'mcq3': 'পদ্মা',
+        'mcq4': 'শাপলা'
+    };
+    
+    // Check answers and update UI
+    for (let i = 1; i <= totalQuestions; i++) {
+        const mcqId = 'mcq' + i;
+        const mcqCard = document.getElementById(mcqId);
+        const resultDiv = mcqCard.querySelector('.mcq-result');
+        const selectedOption = selectedAnswers[mcqId];
+        
+        if (selectedOption === correctAnswers[mcqId]) {
+            score++;
+            mcqCard.classList.add('correct');
+            mcqCard.classList.remove('incorrect');
+            resultDiv.classList.add('correct');
+            resultDiv.classList.remove('incorrect');
+        } else if (selectedOption) {
+            mcqCard.classList.add('incorrect');
+            mcqCard.classList.remove('correct');
+            resultDiv.classList.add('incorrect');
+            resultDiv.classList.remove('correct');
+        }
+        
+        // Show result
+        resultDiv.classList.add('show');
+    }
+    
+    // Update score and progress
+    document.getElementById('score').textContent = score;
+    const percentage = (score / totalQuestions) * 100;
+    document.getElementById('progressFill').style.width = percentage + '%';
+    
+    // Show congratulatory message if perfect score
+    if (score === totalQuestions) {
+        setTimeout(() => {
+            alert('অভিনন্দন! আপনি সব প্রশ্নের সঠিক উত্তর দিয়েছেন। 🎉');
+        }, 500);
+    }
+}
+
+function resetExam() {
+    // Reset all selections
+    document.querySelectorAll('.mcq-card').forEach(card => {
+        card.classList.remove('correct', 'incorrect');
+        const options = card.querySelectorAll('.option');
+        options.forEach(opt => {
+            opt.classList.remove('selected');
+            opt.querySelector('input').checked = false;
+        });
+        
+        const resultDiv = card.querySelector('.mcq-result');
+        resultDiv.classList.remove('show', 'correct', 'incorrect');
+    });
+    
+    // Reset score
+    document.getElementById('score').textContent = '0';
+    document.getElementById('progressFill').style.width = '0%';
+    selectedAnswers = {};
+}
+
+// Modal Functions
+function openModal(modalType) {
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImage = document.getElementById('modalImage');
+    const modalContent = document.getElementById('modalContent');
+    
+    // Set content based on modal type
+    switch(modalType) {
+        case 'bd-history':
+            modalTitle.textContent = 'বাংলাদেশের ইতিহাস';
+            modalImage.src = 'https://images.unsplash.com/photo-1599302592152-7c79089d3a6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>বাংলাদেশের ইতিহাসের গুরুত্বপূর্ণ ঘটনাবলি:</h4>
+                <ul>
+                    <li><strong>১৯৪৭:</strong> ভারত বিভক্ত হয়ে পাকিস্তান সৃষ্টি (পূর্ব পাকিস্তান ও পশ্চিম পাকিস্তান)</li>
+                    <li><strong>১৯৫২:</strong> ভাষা আন্দোলন - বাংলাকে রাষ্ট্রভাষা করার দাবিতে আন্দোলন</li>
+                    <li><strong>১৯৭০:</strong> সাধারণ নির্বাচনে আওয়ামী লীগের বিপুল বিজয়</li>
+                    <li><strong>১৯৭১:</strong> মুক্তিযুদ্ধ ও বাংলাদেশের স্বাধীনতা অর্জন (২৬ মার্চ স্বাধীনতা ঘোষণা, ১৬ ডিসেম্বর বিজয়)</li>
+                    <li><strong>১৯৭২:</strong> সংবিধান প্রণয়ন ও সংসদীয় গণতন্ত্র প্রতিষ্ঠা</li>
+                    <li><strong>১৯৯১:</strong> সংসদীয় গণতন্ত্র পুনরুদ্ধার</li>
+                </ul>
+                <p>বাংলাদেশের ইতিহাস বাঙালি জাতির সংগ্রাম, আত্মত্যাগ ও বিজয়ের গৌরবময় ইতিহাস।</p>
+            `;
+            break;
+            
+        case 'geography':
+            modalTitle.textContent = 'বাংলাদেশের ভূগোল ও প্রাকৃতিক সম্পদ';
+            modalImage.src = 'https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>বাংলাদেশের ভৌগোলিক বৈশিষ্ট্য:</h4>
+                <ul>
+                    <li><strong>অবস্থান:</strong> দক্ষিণ এশিয়া, ভারত ও মিয়ানমারের মধ্যে</li>
+                    <li><strong>আয়তন:</strong> ১,৪৭,৫৭০ বর্গ কিলোমিটার</li>
+                    <li><strong>জলবায়ু:</strong> উপক্রান্তীয় মৌসুমি জলবায়ু</li>
+                    <li><strong>ভূমিরূপ:</strong> প্রধানত সমতল, দক্ষিণে বদ্বীপ ও উপকূলীয় এলাকা</li>
+                    <li><strong>প্রধান নদী:</strong> পদ্মা, মেঘনা, যমুনা, ব্রহ্মপুত্র</li>
+                </ul>
+                
+                <h4>প্রাকৃতিক সম্পদ:</h4>
+                <ul>
+                    <li><strong>গ্যাস:</strong> প্রাকৃতিক গ্যাসের বৃহৎ মজুদ</li>
+                    <li><strong>খনিজ:</strong> চুনাপাথর, কয়লা, কঠিন শিলা</li>
+                    <li><strong>কৃষি:</strong> উর্বর জমি, বহু ফসল উৎপাদন ক্ষমতা</li>
+                    <li><strong>মৎস্য:</strong> সামুদ্রিক ও স্বাদুপানির মাছের প্রাচুর্য</li>
+                    <li><strong>বনজ:</strong> সুন্দরবন (বিশ্বের বৃহত্তম ম্যানগ্রোভ বন)</li>
+                </ul>
+            `;
+            break;
+            
+        case 'economy':
+            modalTitle.textContent = 'বাংলাদেশের অর্থনীতি ও উন্নয়ন';
+            modalImage.src = 'https://images.unsplash.com/photo-1564501049418-3c27787d01e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>বাংলাদেশের অর্থনৈতিক অর্জন:</h4>
+                <ul>
+                    <li><strong>জিডিপি প্রবৃদ্ধি:</strong> গত এক দশক ধরে গড়ে ৬% এর উপরে</li>
+                    <li><strong>মাথাপিছু আয়:</strong> ২০২২ সালে ২,৮২৪ মার্কিন ডলার</li>
+                    <li><strong>দারিদ্র্য হ্রাস:</strong> ২০০০ সালে ৪৮.৯% থেকে ২০২২ সালে ২০% এর নিচে</li>
+                    <li><strong>রপ্তানি আয়:</strong> পোশাক শিল্প থেকে বছরে ৪০ বিলিয়ন ডলারের বেশি</li>
+                    <li><strong>মানব উন্নয়ন সূচক:</strong> ক্রমাগত উন্নতি</li>
+                </ul>
+                
+                <h4>প্রধান অর্থনৈতিক খাত:</h4>
+                <ol>
+                    <li><strong>কৃষি:</strong> জিডিপির ১৩% এবং শ্রমশক্তির ৪০%</li>
+                    <li><strong>শিল্প:</strong> তৈরি পোশাক, ওষুধ, সিমেন্ট, স্টিল</li>
+                    <li><strong>সেবা:</strong> আইটি, ব্যাংকিং, স্বাস্থ্য, শিক্ষা</li>
+                    <li><strong>রেমিটেন্স:</strong> প্রবাসী আয় বছরে ২১ বিলিয়ন ডলারের বেশি</li>
+                </ol>
+                
+                <h4>উন্নয়ন প্রকল্প:</h4>
+                <ul>
+                    <li>পদ্মা সেতু</li>
+                    <li>মেট্রোরেল</li>
+                    <li>রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র</li>
+                    <li>পায়রা গভীর সমুদ্র বন্দর</li>
+                    <li>বঙ্গবন্ধু স্যাটেলাইট-১</li>
+                </ul>
+            `;
+            break;
+            
+        case 'culture':
+            modalTitle.textContent = 'বাংলাদেশের সংস্কৃতি ও ঐতিহ্য';
+            modalImage.src = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>বাংলাদেশের সমৃদ্ধ সাংস্কৃতিক ঐতিহ্য:</h4>
+                
+                <h5>সাহিত্য:</h5>
+                <ul>
+                    <li>কবিগুরু রবীন্দ্রনাথ ঠাকুর (নোবেল পুরস্কার ১৯১৩)</li>
+                    <li>জাতীয় কবি কাজী নজরুল ইসলাম</li>
+                    <li>বেগম রোকেয়া, জসীমউদ্দীন, শামসুর রাহমান</li>
+                    <li>মুক্তিযুদ্ধভিত্তিক সাহিত্যের ব্যাপক সমৃদ্ধি</li>
+                </ul>
+                
+                <h5>সংগীত ও নৃত্য:</h5>
+                <ul>
+                    <li>রবীন্দ্রসংগীত, নজরুলগীতি, লোকগীতি</li>
+                    <li>বাউল গান (ইউনেস্কো অস্পষ্ট সাংস্কৃতিক ঐতিহ্য)</li>
+                    <li>মনিপুরী, কাঠি নৃত্য সহ বিভিন্ন লোকনৃত্য</li>
+                </ul>
+                
+                <h5>উৎসব ও পার্বণ:</h5>
+                <ul>
+                    <li>পহেলা বৈশাখ (বাংলা নববর্ষ)</li>
+                    <li>ঈদ-উল-ফিতর ও ঈদ-উল-আযহা</li>
+                    <li>দুর্গাপূজা, বড়দিন</li>
+                    <li>শহীদ দিবস (২১ ফেব্রুয়ারি), স্বাধীনতা দিবস (২৬ মার্চ), বিজয় দিবস (১৬ ডিসেম্বর)</li>
+                </ul>
+                
+                <h5>পোশাক:</h5>
+                <ul>
+                    <li>শাড়ি (মহিলাদের জাতীয় পোশাক)</li>
+                    <li>লুঙ্গি, পাঞ্জাবি, ফতুয়া (পুরুষদের ঐতিহ্যবাহী পোশাক)</li>
+                    <li>নকশীকাঁথা, জামদানি শাড়ি (বিশ্ব ঐতিহ্য)</li>
+                </ul>
+                
+                <h5>খাদ্য:</h5>
+                <ul>
+                    <li>ভাত, মাছ, ডাল</li>
+                    <li>বিরিয়ানি, হালিম, পিঠা (বিভিন্ন প্রকার)</li>
+                    <li>মিষ্টান্ন: রসগোল্লা, সন্দেশ, মন্ডা</li>
+                </ul>
+            `;
+            break;
+            
+        case 'independence':
+            modalTitle.textContent = 'বাংলাদেশের স্বাধীনতা যুদ্ধ';
+            modalImage.src = 'https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>বাংলাদেশের স্বাধীনতা যুদ্ধের পটভূমি:</h4>
+                <p>১৯৭১ সালের মুক্তিযুদ্ধ বাংলাদেশের ইতিহাসের সবচেয়ে গুরুত্বপূর্ণ অধ্যায়। ২৫ মার্চ রাতে পাকিস্তানি সেনাবাহিনী 'অপারেশন সার্চলাইট' নামে গণহত্যা শুরু করে, যার মাধ্যমে আনুষ্ঠানিকভাবে মুক্তিযুদ্ধের সূচনা হয়।</p>
+                
+                <h5>মুক্তিযুদ্ধের পর্যায়সমূহ:</h5>
+                <ol>
+                    <li><strong>প্রথম পর্যায় (মার্চ-এপ্রিল):</strong> গণপ্রতিরোধ ও মুক্তিবাহিনী গঠন</li>
+                    <li><strong>দ্বিতীয় পর্যায় (মে-সেপ্টেম্বর):</strong> গেরিলা যুদ্ধের মাধ্যমে পাকিস্তানি বাহিনীর ক্ষতি সাধন</li>
+                    <li><strong>তৃতীয় পর্যায় (অক্টোবর-ডিসেম্বর):</strong> সম্মুখযুদ্ধ ও চূড়ান্ত বিজয়</li>
+                </ol>
+                
+                <h5>গুরুত্বপূর্ণ ঘটনাবলি:</h5>
+                <ul>
+                    <li><strong>৭ মার্চ:</strong> বঙ্গবন্ধুর ঐতিহাসিক ভাষণ</li>
+                    <li><strong>২৬ মার্চ:</strong> স্বাধীনতা ঘোষণা</li>
+                    <li><strong>১০ এপ্রিল:</strong> মুজিবনগর সরকার গঠন</li>
+                    <li><strong>১৭ এপ্রিল:</strong> মুজিবনগর সরকার শপথ গ্রহণ</li>
+                    <li><strong>ডিসেম্বর:</strong> সম্মুখ যুদ্ধ শুরু</li>
+                    <li><strong>১৬ ডিসেম্বর:</strong> পাকিস্তানি বাহিনীর আত্মসমর্পণ ও বিজয়</li>
+                </ul>
+                
+                <h5>যুদ্ধের ফলাফল:</h5>
+                <ul>
+                    <li>৩০ লক্ষ শহীদ ও ২-৪ লক্ষ নারী নির্যাতনের শিকার</li>
+                    <li>১ কোটি মানুষ শরণার্থী হিসেবে ভারতে আশ্রয়</li>
+                    <li>বিশ্বের ৭ম বৃহত্তম দেশ হিসেবে বাংলাদেশের আত্মপ্রকাশ</li>
+                    <li>দক্ষিণ এশিয়ার রাজনৈতিক মানচিত্রে আমূল পরিবর্তন</li>
+                </ul>
+            `;
+            break;
+            
+        case 'agriculture':
+            modalTitle.textContent = 'বাংলাদেশের কৃষি খাত';
+            modalImage.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>বাংলাদেশের কৃষি: সমৃদ্ধির চাবিকাঠি</h4>
+                <p>বাংলাদেশের অর্থনীতিতে কৃষির অবদান অপরিসীম। দেশের মোট জমির প্রায় ৭০% কৃষি কাজে ব্যবহৃত হয়।</p>
+                
+                <h5>প্রধান কৃষি পণ্য:</h5>
+                <ul>
+                    <li><strong>ধান:</strong> বাংলাদেশ বিশ্বের চতুর্থ বৃহত্তম ধান উৎপাদনকারী দেশ</li>
+                    <li><strong>পাট:</strong> "সোনালী আঁশ" নামে পরিচিত, বিশ্বের দ্বিতীয় বৃহত্তম পাট উৎপাদনকারী</li>
+                    <li><strong>চা:</strong> সিলেট অঞ্চলে চা উৎপাদন, বিশ্বের ১০ম বৃহত্তম চা উৎপাদনকারী</li>
+                    <li><strong>আলু:</strong> বিশ্বের ৭ম বৃহত্তম আলু উৎপাদনকারী দেশ</li>
+                    <li><strong>মাছ:</strong> বিশ্বের ৪র্থ বৃহত্তম মিঠা পানির মাছ উৎপাদনকারী</li>
+                    <li><strong>সবজি:</strong> বিভিন্ন প্রকার শাকসবজি উৎপাদনে স্বয়ংসম্পূর্ণ</li>
+                </ul>
+                
+                <h5>কৃষি বিপ্লব ও আধুনিকীকরণ:</h5>
+                <ul>
+                    <li>উচ্চ ফলনশীল জাতের ধান ও গম চাষ</li>
+                    <li>সেচ ব্যবস্থার ব্যাপক উন্নতি</li>
+                    <li>কৃষি যান্ত্রিকীকরণ</li>
+                    <li>জৈব কৃষির সম্প্রসারণ</li>
+                    <li>কৃষি গবেষণা ও প্রযুক্তি হস্তান্তর</li>
+                </ul>
+                
+                <h5>চ্যালেঞ্জ ও সম্ভাবনা:</h5>
+                <ul>
+                    <li><strong>চ্যালেঞ্জ:</strong> জমির বিভাজন, জলবায়ু পরিবর্তনের প্রভাব, উৎপাদন ব্যয় বৃদ্ধি</li>
+                    <li><strong>সম্ভাবনা:</strong> জৈব কৃষি, ফলের বাগান, মৎস্য চাষ, ডেইরি ফার্মিং</li>
+                    <li><strong>রপ্তানি সম্ভাবনা:</strong> হিমায়িত মাছ, চা, পাট ও পাটজাত দ্রব্য, মসলা, ফল</li>
+                </ul>
+                
+                <p>সরকারের বিভিন্ন কৃষিবান্ধব নীতি ও প্রণোদনা কৃষি উৎপাদন বৃদ্ধিতে সহায়ক ভূমিকা পালন করছে।</p>
+            `;
+            break;
+            
+        case 'climate':
+            modalTitle.textContent = 'জলবায়ু পরিবর্তন ও বাংলাদেশ';
+            modalImage.src = 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+            modalContent.innerHTML = `
+                <h4>জলবায়ু পরিবর্তনে বাংলাদেশের অবস্থান</h4>
+                <p>বাংলাদেশ জলবায়ু পরিবর্তনের সবচেয়ে ঝুঁকিপূর্ণ দেশগুলির মধ্যে একটি। সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি, চরম আবহাওয়া ও প্রাকৃতিক দুর্যোগের কারণে দেশটি মারাত্মক হুমকির সম্মুখীন।</p>
+                
+                <h5>প্রধান ঝুঁকিসমূহ:</h5>
+                <ul>
+                    <li><strong>সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি:</strong> ২১০০ সাল নাগাদ ১ মিটার বৃদ্ধি পেতে পারে, যা দেশের ১৭% ভূমি ডুবিয়ে দিতে পারে</li>
+                    <li><strong>বন্যা:</strong> প্রতি বছর দেশের প্রায় ২০% এলাকা বন্যাকবলিত হয়</li>
+                    <li><strong>ঘূর্ণিঝড়:</strong> উপকূলীয় অঞ্চলে প্রতি বছর গড়ে ১-২টি বড় ঘূর্ণিঝড় আঘাত হানে</li>
+                    <li><strong>লবণাক্ততা:</strong> সমুদ্রের লবণাক্ত পানি স্থলভাগে প্রবেশ করায় কৃষিজমির উর্বরতা হ্রাস</li>
+                    <li><strong>খরা:</strong> উত্তরাঞ্চলে খরার তীব্রতা বৃদ্ধি</li>
+                </ul>
+                
+                <h5>প্রভাবিত ক্ষেত্রসমূহ:</h5>
+                <ol>
+                    <li><strong>কৃষি:</strong> ফসলের উৎপাদনশীলতা হ্রাস, নতুন রোগবালাই</li>
+                    <li><strong>মৎস্য:</strong> মিঠা পানির মাছের প্রজাতি হ্রাস, লবণাক্ত পানির মাছের আধিক্য</li>
+                    <li><strong>স্বাস্থ্য:</strong> ডায়রিয়া, ডেঙ্গু, ম্যালেরিয়া বৃদ্ধি</li>
+                    <li><strong>অবস্থাপনা:</strong> বাড়িঘর, রাস্তাঘাট, স্কুল-কলেজের ক্ষতি</li>
+                    <li><strong>প্রবাস:</strong> জলবায়ু শরণার্থীর সংখ্যা বৃদ্ধি</li>
+                </ol>
+                
+                <h5>সরকারি পদক্ষেপ ও অভিযোজন কৌশল:</h5>
+                <ul>
+                    <li><strong>বাংলাদেশ জলবায়ু পরিবর্তন কৌশল ও কর্মপরিকল্পনা (BCCSAP):</strong> ২০০৯ সালে প্রণয়ন</li>
+                    <li><strong>জলবায়ু পরিবর্তন ট্রাস্ট তহবিল:</strong> অভিযোজন ও প্রশমন কার্যক্রমের জন্য</li>
+                    <li><strong>সাইক্লোন শেল্টার:</strong> উপকূলীয় এলাকায় ৪,০০০ এর বেশি শেল্টার নির্মাণ</li>
+                    <li><strong>বন্যা নিয়ন্ত্রণ বাঁধ:</strong> ১৪,০০০ কিমির বেশি বাঁধ নির্মাণ</li>
+                    <li><strong>নবায়নযোগ্য জ্বালানি:</strong> ২০৪১ সালের মধ্যে ৪০% নবায়নযোগ্য জ্বালানির লক্ষ্য</li>
+                </ul>
+                
+                <h5>আন্তর্জাতিক সহযোগিতা:</h5>
+                <ul>
+                    <li>গ্রিন ক্লাইমেট ফান্ড (GCF) থেকে অর্থায়ন</li>
+                    <li>বিশ্বব্যাংক, এডিবি, জাইকার সহায়তা</li>
+                    <li>প্যারিস চুক্তি বাস্তবায়নে প্রতিশ্রুতি</li>
+                    <li>জলবায়ু পরিবর্তন বিষয়ক আন্তর্জাতিক ফোরামে সক্রিয় অংশগ্রহণ</li>
+                </ul>
+                
+                <p>বাংলাদেশ জলবায়ু পরিবর্তন মোকাবেলায় একটি মডেল দেশ হিসেবে পরিচিতি পেয়েছে, বিশেষ করে দুর্যোগ ব্যবস্থাপনা ও অভিযোজন কৌশলে।</p>
+            `;
+            break;
+    }
+    
+    modal.classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+}
+
+// Close modal when clicking outside
+document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+// Initialize
+window.addEventListener('DOMContentLoaded', () => {
+    // Set first collapsible as active
+    const firstCollapsible = document.querySelector('.collapsible');
+    if (firstCollapsible) {
+        firstCollapsible.classList.add('active');
+        firstCollapsible.nextElementSibling.classList.add('active');
+    }
+});
+</script>
+</body>
+</html>

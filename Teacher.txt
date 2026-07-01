@@ -1,0 +1,11 @@
+<span class="highlight" data-type="text" data-content="This is some sample text!">Text</span> 
+
+ <span class="highlight" data-type="image" data-src="https://via.placeholder.com/400">Image</span>
+
+ <span class="highlight" data-type="audio" data-src="https://www.w3schools.com/html/horse.mp3">Audio</span> 
+
+ <span class="highlight" data-type="video" data-src="myvid.mp4">MyVid</span> 
+
+<span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/tgbNymZ7vqY">YouTube</span> 
+
+  <span class="highlight" data-type="link" data-href="https://www.cricbuzz.com/">Link Me</span>

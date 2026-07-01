@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Teaching Platform</title>
+    <link rel="shortcut icon" href="rose.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #dc3545;
+            --text: #333;
+            --text-light: #666;
+            --border: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+            text-align: justify;
+        }
+
+        /* Container System */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            opacity: 0.9;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: var(--light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .content-section h2 {
+            color: var(--secondary);
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            text-align: left;
+        }
+
+        /* Content Lists */
+        .content-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .content-list li {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: justify;
+        }
+
+        .content-list li:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        /* Text Content */
+        .text-content {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .text-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Highlight Styles */
+        .highlight {
+            cursor: pointer;
+            color: var(--danger);
+            font-weight: 700;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+            text-align: justify;
+        }
+
+        .highlight:hover {
+            background-color: #ffebee;
+            text-decoration: underline;
+        }
+
+        .highlight::after {
+            font-size: 0.8em;
+            margin-left: 0.3rem;
+        }
+
+        /* Collapsible Sections */
+        .collapsible {
+            background: var(--secondary);
+            color: white;
+            cursor: pointer;
+            padding: 1.25rem;
+            width: 100%;
+            border: none;
+            text-align: left;
+            border-radius: 0.5rem;
+            margin: 0.5rem 0;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .collapsible:hover {
+            background: #480ca8;
+            transform: translateY(-1px);
+        }
+
+        .collapsible.active {
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+
+        .collapsible i {
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible.active i {
+            transform: rotate(180deg);
+        }
+
+        .content {
+            padding: 0 1.25rem;
+            display: none;
+            overflow: hidden;
+            background: #f8f9fa;
+            border-radius: 0 0 0.5rem 0.5rem;
+            animation: fadeIn 0.5s ease;
+            text-align: justify;
+        }
+
+        .content p, .content ul, .content li {
+            text-align: justify;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 2rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: justify;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 2rem;
+            font-weight: bold;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Media Containers */
+        .media-container {
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .media-container img,
+        .media-container video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .media-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 0.5rem;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Breakpoints */
+        
+        /* Mobile First (320px - 767px) */
+        @media (max-width: 767px) {
+            body {
+                padding: 0.5rem;
+            }
+            
+            .container {
+                border-radius: 0.5rem;
+            }
+            
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .content-section {
+                padding: 1rem;
+            }
+            
+            .content-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                margin: 5% auto;
+                width: 95%;
+            }
+            
+            .media-container iframe {
+                height: 250px;
+            }
+            
+            .close {
+                top: 0.5rem;
+                right: 1rem;
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+        }
+
+        /* Tablet (768px - 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            
+            .content-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .media-container iframe {
+                height: 350px;
+            }
+        }
+
+        /* Laptop (1024px - 1439px) */
+        @media (min-width: 1024px) and (max-width: 1439px) {
+            .main-content {
+                grid-template-columns: 2fr 1fr;
+            }
+            
+            .content-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Desktop & Interactive Flat Panel (1440px+) */
+        @media (min-width: 1440px) {
+            .main-content {
+                grid-template-columns: 3fr 1fr;
+                gap: 2.5rem;
+                padding: 2.5rem;
+            }
+            
+            .content-list {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .media-container iframe {
+                height: 500px;
+            }
+            
+            /* Enhanced styles for large interactive displays */
+            .highlight {
+                padding: 0.3rem 0.6rem;
+                font-size: 1.1em;
+            }
+            
+            .collapsible {
+                padding: 1.5rem;
+                font-size: 1.2rem;
+            }
+            
+            .content {
+                padding: 1.5rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .highlight {
+                padding: 0.4rem 0.8rem;
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+            }
+            
+            .collapsible {
+                min-height: 60px;
+            }
+            
+            .content-list li {
+                min-height: 80px;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        /* High DPI Screens */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .header {
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .header {
+                background: white !important;
+                color: black;
+                border-bottom: 2px solid black;
+            }
+            
+            .highlight {
+                color: black;
+                text-decoration: underline;
+            }
+            
+            .modal,
+            .collapsible i {
+                display: none !important;
+            }
+            
+            .content {
+                display: block !important;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+           <h1>প্রথম অধ্যায়</h1>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-column">
+                
+                
+                <div class="content-section">
+                    <div class="text-content">
+                    <h1>প্রথম অধ্যায়</h1>
+<h2>নিম্নশ্রেণির জীব</h2>
+
+<p>
+<span class="highlight" data-type="image" data-src="virus.webp">ভাইরাস</span>,<span class="highlight" data-type="image" data-src="bacteria.jpg">ব্যাকটেরিয়া</span>,<span class="highlight" data-type="image" data-src="chotrak.jpg">ছত্রাক</span>,<span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/0_YUyRasaUs">শৈবাল</span>,<span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/TILZvErS_DA">অ্যামিবা</span>ইত্যাদিকে নিম্নশ্রেণির জীব বলা হয়।
+এদের মধ্যে ভাইরাস, ব্যাকটেরিয়া ও অ্যামিবা অনুবীক্ষণ যন্ত্রের সাহায্য ছাড়া দেখা যায় না।
+এরা <span class="highlight" data-type="text" data-content="যেসব জীব খালি চোখে দেখা যায় না এবং দেখতে অনুবীক্ষণ যন্ত্রের প্রয়োজন হয়, তাদের অণুজীব বলে। যেমন— ভাইরাস, ব্যাকটেরিয়া, অ্যামিবা ইত্যাদি।">অণুজীবের</span>অন্তর্ভুক্ত।
+কিছু কিছু ছত্রাক ও শৈবাল খালি চোখে দেখা গেলেও অধিকাংশ ছত্রাক ও শৈবাল দেখতে
+অনুবীক্ষণ যন্ত্রের সাহায্য লাগে।
+এসব অণুজীব বা আদিজীব মানুষ, গৃহপালিত পশুপাখি ও উদ্ভিদের রোগ সৃষ্টি করে।
+আবার পরিবেশে এদের অনেক উপকারী ভূমিকাও রয়েছে।
+</p>
+
+<p>এই অধ্যায় পাঠ শেষে আমরা—</p>
+<ul>
+  <li>অণুজীবের বৈশিষ্ট্য ব্যাখ্যা করতে পারব।</li>
+  <li>অণুজীবের শ্রেণিবিন্যাস করতে পারব।</li>
+  <li>ভাইরাস, ব্যাকটেরিয়া ও অ্যামিবার বৈশিষ্ট্য বর্ণনা করতে পারব।</li>
+  <li>শৈবাল ও ছত্রাকের বৈশিষ্ট্য, উপকারিতা ও অপকারিতা ব্যাখ্যা করতে পারব।</li>
+  <li>কীভাবে ছত্রাক সংক্রমণ প্রতিরোধ করা যায় তা ব্যাখ্যা করতে পারব।</li>
+  <li>ছত্রাকজনিত রোগ সংক্রমণের বিষয়ে নিজে সচেতন হব ও অন্যদের সচেতন করব।</li>
+  <li>মানবদেহে স্বাস্থ্যঝুঁকি সৃষ্টিতে ভাইরাস, ব্যাকটেরিয়া ও এন্টামিবার ভূমিকা ব্যাখ্যা করতে পারব।</li>
+  <li>মানবদেহে ভাইরাস, ব্যাকটেরিয়া ও এন্টামিবার কারণে সৃষ্ট স্বাস্থ্যঝুঁকি প্রতিরোধ ও প্রতিকার ব্যাখ্যা করতে পারব এবং এ বিষয়ে নিজে ও অন্যদের সচেতন করব।</li>
+</ul>
+
+<h2>পাঠ ১–২ : অণুজীব জগৎ</h2>
+
+<p>
+আমরা আমাদের চারপাশে অনেক জীব দেখতে পাই।
+এসব জীব ছাড়াও আমাদের পরিবেশে অনেক জীব রয়েছে যাদের খালি চোখে দেখা যায় না।
+এদের অধিকাংশেরই কোষে সুগঠিত <span class="highlight" data-type="text" data-content="কোষের যে অংশে জীবের বংশগত বৈশিষ্ট্য নিয়ন্ত্রণকারী উপাদান (DNA) থাকে এবং যা কোষের সকল কার্যক্রম নিয়ন্ত্রণ করে, তাকে নিউক্লিয়াস বলে।">নিউক্লিয়াস</span>নেই।
+এরা অণুজীব নামে পরিচিত।
+এসব অণুজীব থেকেই সৃষ্টির শুরুতে জীবনের সূচনা হয়েছিল।
+তাই অণুজীবদের আদিজীবও বলা হয়।
+</p>
+
+<p>
+আগে শ্রেণিবিন্যাসে অণুজীবগুলোকে মনেরা, প্রোটিস্টা ও ফাঞ্জাই রাজ্যে রাখা হতো।
+বর্তমানে অণুজীব বিজ্ঞানীরা অণুজীব জগতকে তিনটি রাজ্যে ভাগ করেছেন।
+</p>
+
+<h3>অণুজীব জগৎ</h3>
+<ol>
+  <li>এক্যারিওটা</li>
+  <li>প্রোক্যারিওটা</li>
+  <li>ইউক্যারিওটা</li>
+</ol>
+
+<p>
+<strong>এক্যারিওটা :</strong>
+এরা এতই ক্ষুদ্র যে সাধারণ আলো অনুবীক্ষণ যন্ত্রে দেখা যায় না।
+দেখতে ইলেকট্রন অনুবীক্ষণ যন্ত্র লাগে।
+উদাহরণ— ভাইরাস।
+</p>
+
+<p>
+<strong>প্রোক্যারিওটা :</strong>
+যাদের কোষে সুগঠিত নিউক্লিয়াস নেই।
+যেমন— ব্যাকটেরিয়া।
+</p>
+
+<p>
+<strong>ইউক্যারিওটা :</strong>
+যাদের কোষে সুগঠিত নিউক্লিয়াস আছে।
+যেমন— শৈবাল, ছত্রাক ও প্রোটোজোয়া।
+</p>
+
+<p>
+<strong>নতুন শব্দ :</strong>
+এক্যারিওটা, প্রোক্যারিওটা, ইউক্যারিওটা, অণুজীব, ভাইরাস।
+</p>
+
+<h2>পাঠ ৩–৪ : ভাইরাস ও ব্যাকটেরিয়া</h2>
+
+<p>
+ভাইরাস, রিকেটসিয়া, ছত্রাক, ব্যাকটেরিয়া, শৈবাল ও প্রোটোজোয়া—
+এসব অণুজীব আমাদের পরিবেশে ছড়িয়ে আছে।
+এদের অধিকাংশ উপকারী হলেও কিছু কিছু অণুজীব রোগ সৃষ্টি করে।
+</p>
+
+<h3>ভাইরাস</h3>
+<p>
+ভাইরাস অনুবীক্ষণ যন্ত্র ছাড়া দেখা যায় না।
+এরা সরলতম গঠনের।
+ভাইরাসের দেহে কোষপ্রাচীর, প্লাজমা ঝিল্লি, সাইটোপ্লাজম বা নিউক্লিয়াস কিছুই নেই।
+তাই ভাইরাসকে অকোষীয় জীব বলা হয়।
+এরা কেবল প্রোটিন আবরণ ও নিউক্লিক অ্যাসিড (DNA বা RNA) দিয়ে গঠিত।
+</p>
+
+<p>
+জীবিত কোষের বাইরে ভাইরাস কোনো জীবনীশক্তি দেখায় না।
+এজন্য ভাইরাসকে প্রকৃত পরজীব বলা হয়।
+ভাইরাস মানবদেহে বসন্ত, হাম, সর্দি, ইনফ্লুয়েঞ্জা ইত্যাদি রোগ সৃষ্টি করে।
+</p>
+
+<h4>ভাইরাসের উপকারিতা</h4>
+<ul>
+  <li>টিকা তৈরিতে ব্যবহৃত হয়</li>
+  <li>জিন প্রকৌশলে ব্যবহৃত হয়</li>
+</ul>
+
+<h4>ভাইরাসের অপকারিতা</h4>
+<ul>
+  <li>কোভিড-১৯, বসন্ত, হাম, জলাতঙ্ক, এইডস ইত্যাদি রোগ সৃষ্টি করে</li>
+</ul>
+
+<h3>ব্যাকটেরিয়া</h3>
+<p>
+ব্যাকটেরিয়া এককোষী, প্রোক্যারিওটিক অণুজীব।
+ব্যাকটেরিয়ার আকৃতি বিভিন্ন রকম—
+গোলাকার (কক্কাস), দণ্ডাকার (ব্যাসিলাস),
+কমা আকৃতি (ভিব্রিও), পেঁচানো (স্পাইরিলাম)।
+</p>
+
+<h4>ব্যাকটেরিয়ার উপকারিতা</h4>
+<ul>
+  <li>মৃত জীব ও আবর্জনা পচাতে সাহায্য করে</li>
+  <li>দই তৈরি করা হয়</li>
+  <li>অ্যান্টিবায়োটিক তৈরি হয়</li>
+</ul>
+
+<h4>ব্যাকটেরিয়ার অপকারিতা</h4>
+<ul>
+  <li>কলেরা, টাইফয়েড, যক্ষ্মা ইত্যাদি রোগ সৃষ্টি করে</li>
+</ul>
+<h2>পাঠ ৫–৬ : ছত্রাক, শৈবাল ও অ্যামিবা</h2>
+
+<h3>ছত্রাক</h3>
+<p>
+ছত্রাক ক্লোরোফিলবিহীন অণুজীব।
+এরা মৃত বা পচা খাদ্য থেকে পুষ্টি গ্রহণ করে।
+পাউরুটি তৈরিতে ইস্ট ব্যবহার হয়।
+পেনিসিলিন ছত্রাক থেকে পাওয়া যায়।
+</p>
+
+<h3>শৈবাল</h3>
+<p>
+শৈবাল ক্লোরোফিলযুক্ত স্বপোষী উদ্ভিদ।
+জলাশয়ে বেশি জন্মায়।
+কিছু শৈবাল খাদ্য ও ঔষধে ব্যবহৃত হয়।
+</p>
+
+<h3>অ্যামিবা</h3>
+<p>
+অ্যামিবা এককোষী প্রোটোজোয়া।
+দেহের আকার পরিবর্তন করতে পারে।
+ছদ্মপদ দিয়ে চলাচল ও খাদ্য গ্রহণ করে।
+</p>
+
+<h2>পাঠ ৭ : এন্টামিবা</h2>
+<p>
+এন্টামিবা এক ধরনের এককোষী পরজীবী।
+এটি আমাশয় রোগ সৃষ্টি করে।
+দূষিত খাবার ও পানির মাধ্যমে ছড়ায়।
+</p>
+
+<h2>পাঠ ৮–৯ : স্বাস্থ্যঝুঁকি সৃষ্টিতে অণুজীবের ভূমিকা</h2>
+<p>
+দূষিত পানি, অপরিষ্কার হাত, খাবার ও বাতাসের মাধ্যমে অণুজীব ছড়ায়।
+স্বাস্থ্যসম্মত পায়খানা ও বিশুদ্ধ পানি ব্যবহার না করলে রোগ ছড়ায়।
+</p>
+
+<h2><span class="highlight" data-type="audio" data-src="audio.mp3">পাঠ ১০ : মানবদেহে অণুজীবজনিতস্বাস্থ্যঝুঁকি প্রতিরোধ ও প্রতিকার</span></h2>
+<ul>
+  <li>পরিষ্কার-পরিচ্ছন্ন থাকা</li>
+  <li>বিশুদ্ধ পানি পান করা</li>
+  <li>সুষম খাদ্য গ্রহণ</li>
+  <li>টিকা গ্রহণ</li>
+  <li>অসুস্থ হলে চিকিৎসকের পরামর্শ নেওয়া</li>
+</ul>
+
+<h2>এই অধ্যায়ে আমরা শিখলাম</h2>
+<ul>
+  <li>ভাইরাস, ব্যাকটেরিয়া, ছত্রাক ও অ্যামিবা নিম্নশ্রেণির জীব</li>
+  <li>ভাইরাস অকোষীয়</li>
+  <li>স্বাস্থ্যসম্মত জীবনযাপন রোগ প্রতিরোধ করে</li>
+</ul>
+ </div>
+               
+</div>
+            </div>
+            
+            <div class="sidebar-column">
+                <div class="content-section">
+                    <h2>Expandable Content</h2>
+                    <button type="button" class="collapsible">নিম্নশ্রেণির জীব বলতে কী বোঝায় ?<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>ভাইরাস, ব্যাকটেরিয়া, ছত্রাক, শৈবাল ও অ্যামিবার মতো ক্ষুদ্র জীবদের নিম্নশ্রেণির জীব বলা হয়। এদের অধিকাংশকে খালি চোখে দেখা যায় না এবং এরা অণুজীবের অন্তর্ভুক্ত।</p>
+                    </div>
+                    <button type="button" class="collapsible">অণুজীব কী ?<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>যেসব জীব খালি চোখে দেখা যায় না এবং দেখতে অনুবীক্ষণ যন্ত্রের প্রয়োজন হয়, তাদের অণুজীব বলা হয়।</p>
+                    </div>
+                    <button type="button" class="collapsible">অণুজীব জগৎ কয়টি ভাগে বিভক্ত ও কী কী ?<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>অণুজীব জগৎ তিনটি ভাগে বিভক্ত— <br>
+১) এক্যারিওটা <br>
+২) প্রোক্যারিওটা <br>
+৩) ইউক্যারিওটা</p>
+                    </div>
+                    <button type="button" class="collapsible">এক্যারিওটা কাকে বলে? উদাহরণ দাও<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>যেসব অণুজীব সাধারণ আলো অনুবীক্ষণ যন্ত্রে দেখা যায় না এবং ইলেকট্রন অনুবীক্ষণ যন্ত্র লাগে, তাদের এক্যারিওটা বলে। <br>
+উদাহরণ: ভাইরাস।</p>
+                    </div>
+                    <button type="button" class="collapsible"> ভাইরাসকে অকোষীয় জীব বলা হয় কেন ?<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>ভাইরাসের দেহে কোষপ্রাচীর, সাইটোপ্লাজম ও নিউক্লিয়াস নেই। এটি শুধু প্রোটিন আবরণ ও DNA বা RNA দিয়ে গঠিত, তাই ভাইরাসকে অকোষীয় জীব বলা হয়।</p>
+                    </div>
+                    <button type="button" class="collapsible">ভাইরাসের দুটি উপকারিতা লেখ।<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>১) টিকা তৈরিতে ব্যবহৃত হয় <br>
+২) জিন প্রকৌশলে ব্যবহৃত হয়</p>
+                    </div>
+                    <button type="button" class="collapsible">ব্যাকটেরিয়ার দুটি উপকারিতা ও দুটি অপকারিতা লেখ।<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>উপকারিতা: <br>
+১) দই তৈরি করা হয় <br>
+২) অ্যান্টিবায়োটিক তৈরি হয় <br><br>
+
+অপকারিতা: <br>
+১) কলেরা সৃষ্টি করে <br>
+২) টাইফয়েড ও যক্ষ্মা রোগ সৃষ্টি করে</p>
+                    </div>
+                    <button type="button" class="collapsible">অ্যামিবার বৈশিষ্ট্য কী? ?<i class="fas fa-chevron-down"></i></button>
+                    <div class="content">
+                       <p>অ্যামিবা এককোষী প্রোটোজোয়া। এটি দেহের আকার পরিবর্তন করতে পারে এবং ছদ্মপদের সাহায্যে চলাচল ও খাদ্য গ্রহণ করে।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Interactive Teaching Platform &copy; 2023 | Fully Responsive Design with Justified Text</p>
+        </div>
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="genericModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <button class="close">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+     <!-- Do not touch 👇 -->
+    <!-- <span class="highlight" data-type="text" data-content="This is some sample text!">Text</span>  -->
+    <!-- <span class="highlight" data-type="image" data-src="https://via.placeholder.com/400">Image</span> -->
+    <!-- <span class="highlight" data-type="audio" data-src="https://www.w3schools.com/html/horse.mp3">Audio</span> -->
+    <!-- <span class="highlight" data-type="video" data-src="myvid.mp4">MyVid</span> -->
+    <!-- <span class="highlight" data-type="youtube" data-src="https://www.youtube.com/embed/tgbNymZ7vqY">YouTube</span> -->
+    <!-- <span class="highlight" data-type="link" data-href="https://www.cricbuzz.com/">Link Me</span> -->
+
+
+    <script>
+        // Initialize collapsible sections
+        document.addEventListener('DOMContentLoaded', function() {
+            // Collapsible functionality
+            const collapsibles = document.querySelectorAll('.collapsible');
+            collapsibles.forEach(coll => {
+                coll.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+                    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+                });
+                
+                // Close all collapsibles initially
+                coll.nextElementSibling.style.display = 'none';
+            });
+
+            // Modal functionality
+            const modal = document.getElementById('genericModal');
+            const closeBtn = document.querySelector('.close');
+            const highlights = document.querySelectorAll('.highlight');
+
+            function openModal(modalType, modalData) {
+                const modalBody = document.getElementById('modalBody');
+                modal.style.display = 'block';
+                modalBody.innerHTML = '';
+
+                const container = document.createElement('div');
+                container.className = 'media-container';
+
+                switch(modalType) {
+                    case 'image':
+                        const img = document.createElement('img');
+                        img.src = modalData;
+                        img.alt = "Educational Image";
+                        container.appendChild(img);
+                        break;
+                    
+                    case 'text':
+                        const p = document.createElement('p');
+                        p.textContent = modalData;
+                        p.style.padding = '1rem';
+                        p.style.fontSize = '1.1rem';
+                        p.style.lineHeight = '1.6';
+                        p.style.textAlign = 'justify';
+                        container.appendChild(p);
+                        break;
+                    
+                    case 'video':
+                        const video = document.createElement('video');
+                        video.src = modalData;
+                        video.controls = true;
+                        video.style.maxWidth = '100%';
+                        container.appendChild(video);
+                        break;
+                    
+                    case 'youtube':
+                        const iframe = document.createElement('iframe');
+                        iframe.src = modalData;
+                        iframe.allowFullscreen = true;
+                        container.appendChild(iframe);
+                        break;
+                    
+                    case 'audio':
+                        const audio = document.createElement('audio');
+                        audio.src = modalData;
+                        audio.controls = true;
+                        audio.className = 'audio-player';
+                        container.appendChild(audio);
+                        break;
+                }
+
+                modalBody.appendChild(container);
+            }
+
+            // Add click events to highlights
+            highlights.forEach(highlight => {
+                highlight.addEventListener('click', function() {
+                    const modalType = this.getAttribute('data-type');
+                    const modalData = modalType === 'text' ? 
+                        this.getAttribute('data-content') : 
+                        this.getAttribute('data-src');
+                    openModal(modalType, modalData);
+                });
+            });
+
+            // Close modal events
+            closeBtn.onclick = () => modal.style.display = 'none';
+            window.onclick = (event) => {
+                if (event.target === modal) modal.style.display = 'none';
+            };
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') modal.style.display = 'none';
+            });
+        });
+    </script>
+
+
+     <!-- 😊😊😊 Right-Click 😊😊😊 -->
+  <!-- <script>
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+</script>
+
+
+<script>
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'a' || e.key === 'f12')) {
+            e.preventDefault();
+        }
+    });
+</script> -->
+</body>
+</html>
